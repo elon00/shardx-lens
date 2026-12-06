@@ -1,12 +1,9 @@
+-- Grounded in shardx-lens (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def shardx_lensUnitCostWei : Nat := 100000
+def shardx_lensMaxCap : Nat := 10000
+def shardx_lensDecimals : Nat := 18
+inductive ShardxLensErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
